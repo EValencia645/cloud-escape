@@ -14,6 +14,7 @@ class PlayerEntryScreen extends StatelessWidget {
       case 'security':   return const Color(0xFF00C2FF);
       case 'linux':      return const Color(0xFF8BC34A);
       case 'networking': return const Color(0xFFAB47BC);
+      case 'xmas':       return const Color(0xFFE53935);
       default:           return const Color(0xFFFF9900);
     }
   }

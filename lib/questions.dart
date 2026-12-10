@@ -20,6 +20,7 @@ class Category {
   final String title;
   final String roomName;
   final List<Question> questions; // full bank (30)
+  final bool isBonus; // bonus/seasonal rooms get a special banner card
 
   // Not const — keeps questions as a runtime list so shuffling always works
   Category({
@@ -28,6 +29,7 @@ class Category {
     required this.title,
     required this.roomName,
     required this.questions,
+    this.isBonus = false,
   });
 
   /// Returns a shuffled random sample of [count] questions from the bank.
@@ -1295,6 +1297,199 @@ final List<Category> allCategories = [
         ],
         correctIndex: 1,
         meme: '🎬 QoS: Making sure your video call doesn\'t freeze when someone downloads a Linux ISO.',
+      ),
+    ],
+  ),
+
+  // ─────────────────────────────────────────
+  //  🎄  BONUS: North Pole Cloud Operations (30 questions)
+  // ─────────────────────────────────────────
+  Category(
+    id: 'xmas',
+    emoji: '🎄',
+    title: 'North Pole Ops',
+    roomName: 'North Pole Cloud Operations',
+    isBonus: true,
+    questions: [
+      Question(
+        question: 'Santa receives millions of scanned letters. Which AWS service stores them as objects?',
+        options: ['Amazon S3', 'Amazon EC2', 'Amazon VPC', 'AWS Shield'],
+        correctIndex: 0,
+        meme: '📮 S3: Every letter ever sent to Santa, stored with 99.999999999% durability. No lost wishes.',
+      ),
+      Question(
+        question: 'The elves want toy-order code to run only when a new order arrives, with no servers to manage. Which service?',
+        options: ['Amazon RDS', 'AWS Lambda', 'Amazon EBS', 'AWS Direct Connect'],
+        correctIndex: 1,
+        meme: '🧝 Lambda: Elves clock in only when there\'s work. Finally, a workforce with no idle time.',
+      ),
+      Question(
+        question: 'On Christmas Eve traffic hits 100x normal. Which feature adds servers automatically as demand spikes?',
+        options: ['Auto Scaling', 'AWS Backup', 'Route 53', 'AWS Artifact'],
+        correctIndex: 0,
+        meme: '🦌 Auto Scaling: More reindeer when the load is heavy, fewer when it\'s quiet.',
+      ),
+      Question(
+        question: 'Santa wants only approved elves to read the Naughty-or-Nice list. Which service controls who can access AWS resources?',
+        options: ['Amazon SNS', 'AWS IAM', 'Amazon Kinesis', 'AWS Snowball'],
+        correctIndex: 1,
+        meme: '📜 IAM: Rudolph does NOT have read access to the Nice list. Least privilege applies at the North Pole too.',
+      ),
+      Question(
+        question: 'The sleigh sends a constant stream of GPS data in real time. Which service ingests streaming data?',
+        options: ['Amazon Glacier', 'AWS CloudFormation', 'Amazon Kinesis', 'Amazon Lightsail'],
+        correctIndex: 2,
+        meme: '🛷 Kinesis: Tracking the sleigh in real time. Faster than any reindeer.',
+      ),
+      Question(
+        question: 'Which service delivers Santa\'s gift-shop website quickly to kids worldwide using edge locations?',
+        options: ['Amazon CloudFront', 'Amazon RDS', 'AWS Config', 'Amazon EFS'],
+        correctIndex: 0,
+        meme: '🌍 CloudFront: Cached close to every chimney on Earth.',
+      ),
+      Question(
+        question: 'The elves need a managed relational database for toy inventory. Which service?',
+        options: ['Amazon SQS', 'Amazon Route 53', 'Amazon RDS', 'AWS WAF'],
+        correctIndex: 2,
+        meme: '🧸 RDS: Inventory tracked, backups automated. No elf has to patch a database at 3 AM.',
+      ),
+      Question(
+        question: 'Santa needs a NoSQL key-value database for the wish list that scales to millions of requests per second. Which?',
+        options: ['Amazon DynamoDB', 'Amazon Redshift', 'AWS Glue', 'Amazon Athena'],
+        correctIndex: 0,
+        meme: '🎁 DynamoDB: Every wish looked up in single-digit milliseconds. Even the 47th request for a pony.',
+      ),
+      Question(
+        question: 'Letters arrive faster than elves can read them. Which service queues messages so elves process them at their own pace?',
+        options: ['Amazon SNS', 'Amazon SQS', 'Amazon CloudWatch', 'AWS KMS'],
+        correctIndex: 1,
+        meme: '📬 SQS: The mailroom backlog is no longer a crisis. It\'s a queue.',
+      ),
+      Question(
+        question: 'Which service pushes a notification to every elf at once when the sleigh is ready?',
+        options: ['Amazon SNS', 'Amazon SQS', 'AWS CodeCommit', 'Amazon ECR'],
+        correctIndex: 0,
+        meme: '🔔 SNS: One publish, every elf notified. Jingle all the way.',
+      ),
+      Question(
+        question: 'Christmas records from 1990 must be kept cheaply for years and rarely read. Which storage option fits?',
+        options: ['Amazon ElastiCache', 'S3 Glacier', 'AWS Lambda', 'Amazon Fargate'],
+        correctIndex: 1,
+        meme: '🧊 Glacier: Cold storage, naturally at the North Pole.',
+      ),
+      Question(
+        question: 'Santa wants an alert if workshop CPU usage gets too high on Christmas Eve. Which service sets alarms on metrics?',
+        options: ['AWS Artifact', 'AWS CloudTrail', 'Amazon CloudWatch', 'AWS Organizations'],
+        correctIndex: 2,
+        meme: '🚨 CloudWatch: Alarm goes off before the elves start sweating.',
+      ),
+      Question(
+        question: 'Someone deleted the reindeer database. Which service records who made which API call?',
+        options: ['AWS CloudTrail', 'Amazon Inspector', 'Amazon Macie', 'AWS Trusted Advisor'],
+        correctIndex: 0,
+        meme: '🕵️ CloudTrail: The audit log says it was the Grinch. It\'s always the Grinch.',
+      ),
+      Question(
+        question: 'To survive a power failure in one data center, Santa should spread the workshop across multiple what?',
+        options: ['Edge locations', 'Availability Zones', 'Route tables', 'S3 buckets'],
+        correctIndex: 1,
+        meme: '🏭 Multi-AZ: If one workshop loses power, the others keep wrapping presents.',
+      ),
+      Question(
+        question: 'The elves want to run containers without managing any servers. Which option?',
+        options: ['AWS Fargate', 'Amazon EBS', 'AWS Snowball', 'Amazon WorkSpaces'],
+        correctIndex: 0,
+        meme: '📦 Fargate: Containers delivered. The servers? Someone else\'s problem.',
+      ),
+      Question(
+        question: 'Which service manages DNS so northpole.example points to Santa\'s website?',
+        options: ['Amazon Route 53', 'AWS Shield', 'Amazon EFS', 'AWS Batch'],
+        correctIndex: 0,
+        meme: '🗺️ Route 53: Because "just go north" is not a valid DNS record.',
+      ),
+      Question(
+        question: 'Wrapping a gift takes several steps: order, wrap, ship. Which service coordinates multi-step workflows?',
+        options: ['Amazon MQ', 'AWS Step Functions', 'Amazon Cognito', 'AWS Amplify'],
+        correctIndex: 1,
+        meme: '🪜 Step Functions: Order → wrap → ship, with retries when an elf drops the tape.',
+      ),
+      Question(
+        question: 'Santa must keep the secret cookie-recipe password out of the code. Which service stores and rotates secrets?',
+        options: ['Amazon S3 Select', 'AWS Secrets Manager', 'Amazon SES', 'AWS X-Ray'],
+        correctIndex: 1,
+        meme: '🍪 Secrets Manager: The recipe stays secret. Even from Mrs. Claus.',
+      ),
+      Question(
+        question: 'Santa wants a private, isolated network for the workshop inside AWS. Which service?',
+        options: ['Amazon VPC', 'Amazon SNS', 'AWS CodeBuild', 'Amazon Polly'],
+        correctIndex: 0,
+        meme: '🏠 VPC: A gated community for your servers. No uninvited visitors, not even down the chimney.',
+      ),
+      Question(
+        question: 'Which service helps block malicious web requests, like SQL injection, aimed at the gift shop?',
+        options: ['AWS WAF', 'Amazon EFS', 'AWS Glue', 'Amazon Lex'],
+        correctIndex: 0,
+        meme: '🛡️ WAF: Bouncer at the gift shop door. No coal-flavored requests allowed.',
+      ),
+      Question(
+        question: 'Santa tallies the Nice List every night at midnight. Which service can trigger a job on a schedule?',
+        options: ['Amazon EventBridge', 'Amazon Rekognition', 'AWS Snowmobile', 'Amazon Chime'],
+        correctIndex: 0,
+        meme: '⏰ EventBridge: Cron for the cloud. Midnight arrives right on schedule.',
+      ),
+      Question(
+        question: 'Popular toy data is requested over and over. Which service adds an in-memory cache to speed it up?',
+        options: ['AWS Direct Connect', 'Amazon ElastiCache', 'Amazon Glacier', 'AWS CloudHSM'],
+        correctIndex: 1,
+        meme: '⚡ ElastiCache: Remembering what everyone wants so the database doesn\'t have to.',
+      ),
+      Question(
+        question: 'The gift shop needs free, auto-renewing SSL/TLS certificates. Which service?',
+        options: ['AWS Certificate Manager (ACM)', 'Amazon Inspector', 'AWS Config', 'Amazon Athena'],
+        correctIndex: 0,
+        meme: '🔏 ACM: The padlock that renews itself, unlike your gym membership.',
+      ),
+      Question(
+        question: 'Santa wants to define the whole workshop as code so he can rebuild it every year. Which service?',
+        options: ['AWS CloudFormation', 'Amazon Transcribe', 'AWS Snowball', 'Amazon QuickSight'],
+        correctIndex: 0,
+        meme: '📐 CloudFormation: Rebuild the workshop from a template. Infrastructure as code, tinsel included.',
+      ),
+      Question(
+        question: 'AWS secures the cloud itself, and the customer secures what they put in it. What is this called?',
+        options: ['Shared Responsibility Model', 'Zero Trust Model', 'Well-Architected Framework', 'Principle of Least Privilege'],
+        correctIndex: 0,
+        meme: '🤝 Shared Responsibility: AWS guards the North Pole. You guard your own stocking.',
+      ),
+      Question(
+        question: 'After the holidays Santa\'s AWS bill is huge. Which tool helps visualize and analyze spending?',
+        options: ['AWS Cost Explorer', 'AWS Shield', 'Amazon Pinpoint', 'AWS Device Farm'],
+        correctIndex: 0,
+        meme: '💸 Cost Explorer: Finding out exactly which elf left the big instance running.',
+      ),
+      Question(
+        question: 'Santa only pays for sleigh fuel when he actually flies. Which cloud pricing idea is this like?',
+        options: ['Pay-as-you-go', 'Fixed annual license', 'Prepaid hardware purchase', 'Flat monthly retainer'],
+        correctIndex: 0,
+        meme: '⛽ Pay-as-you-go: Only pay for what you use. Santa\'s CFO approves.',
+      ),
+      Question(
+        question: 'Santa\'s gift tracker runs on Kubernetes. Which service provides a managed Kubernetes control plane?',
+        options: ['Amazon EKS', 'Amazon ECR', 'AWS App Runner', 'Amazon MQ'],
+        correctIndex: 0,
+        meme: '☸️ EKS: Kubernetes, with AWS handling the part that breaks on Christmas Eve.',
+      ),
+      Question(
+        question: 'Which service centralizes and automates backups of the workshop\'s databases and volumes?',
+        options: ['AWS Backup', 'AWS Artifact', 'Amazon Cognito', 'AWS Outposts'],
+        correctIndex: 0,
+        meme: '💾 AWS Backup: Because "I think I saved it" is not a recovery plan.',
+      ),
+      Question(
+        question: 'Which service automatically scans EC2 instances for software vulnerabilities?',
+        options: ['Amazon Inspector', 'Amazon Polly', 'AWS Glue', 'Amazon Connect'],
+        correctIndex: 0,
+        meme: '🔍 Inspector: Checking the workshop twice, just like Santa\'s list.',
       ),
     ],
   ),
