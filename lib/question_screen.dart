@@ -26,7 +26,7 @@ class QuestionScreen extends StatefulWidget {
 
 class _QuestionScreenState extends State<QuestionScreen>
     with SingleTickerProviderStateMixin {
-  static const int _timerSeconds = 15;
+  static const int _timerSeconds = 20;
 
   late int _timeLeft;
   Timer? _timer;

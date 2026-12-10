@@ -79,7 +79,7 @@ class PlayerEntryScreen extends StatelessWidget {
                         style: TextStyle(
                             color: _accent, fontWeight: FontWeight.bold),
                       ),
-                      const TextSpan(text: '  •  15 s each'),
+                      const TextSpan(text: '  •  20 s each'),
                     ],
                   ),
                 ),
